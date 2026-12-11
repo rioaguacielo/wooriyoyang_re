@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 | 우리요양원 리뉴얼 시안</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: #f3f1ec; }
+  .adm-top { background: var(--green-d); color: #fff; }
+  .adm-top .container { display: flex; align-items: center; gap: 14px; height: 64px; }
+  .adm-top b { font-size: 18px; }
+  .adm-top a { margin-left: auto; font-size: 14px; opacity: .85; text-decoration: underline; }
+  .demo-note { background: #fff6e8; border: 1px solid #f0d9b5; color: #8a5a1c; border-radius: 12px; padding: 12px 16px; font-size: 14px; margin: 20px 0; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+  .tabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 22px; font-weight: 700; }
+  .tabs button.on { background: var(--green); color: #fff; border-color: var(--green); }
+  .adm-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; align-items: start; }
+  .adm-grid .cal-cell { min-height: 96px; font-size: 12px; }
+  .adm-grid .cal-cell.sel { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .panel { background: #fff; border-radius: 18px; padding: 24px; border: 1px solid var(--line); position: sticky; top: 20px; }
+  .panel h3 { font-size: 20px; margin-bottom: 4px; }
+  .panel .hint { font-size: 13px; color: var(--sub); margin-bottom: 16px; }
+  .panel label { display: block; font-weight: 700; font-size: 14px; margin: 12px 0 6px; }
+  .panel textarea, .panel input, .panel select { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fcfbf8; }
+  .panel textarea { min-height: 92px; resize: vertical; line-height: 1.6; }
+  .row-ev { display: grid; grid-template-columns: 118px 1fr 112px 34px; gap: 6px; margin-bottom: 6px; }
+  .row-ev button { border: 0; background: #f3e3e3; color: #a33; border-radius: 8px; }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .acts .btn { padding: 11px 18px; font-size: 15px; }
+  .toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 22px; border-radius: 999px; opacity: 0; transition: .3s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .login { max-width: 400px; margin: 80px auto; background: #fff; border-radius: 22px; padding: 36px; border: 1px solid var(--line); }
+  .login h2 { font-size: 24px; margin-bottom: 6px; }
+  .login input { width: 100%; font: inherit; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; margin: 8px 0; }
+  .login .btn { width: 100%; justify-content: center; margin-top: 10px; }
+  @media (max-width: 900px) { .adm-grid { grid-template-columns: 1fr; } .panel { position: static; } }
+</style>
+</head>
+<body>
+<div class="mock-bar">리뉴얼 시안입니다 · 공식 홈페이지가 아닙니다</div>
+<div class="adm-top"><div class="container"><b>우리요양원 관리자</b><span style="opacity:.7;font-size:14px">식단·프로그램 입력</span><a href="index.html">홈페이지 보기 ↗</a></div></div>
+
+<div id="login" class="login">
+  <h2>관리자 로그인</h2>
+  <p style="color:var(--sub);font-size:14px;margin-bottom:12px">시연용 화면입니다. 아무 아이디와 비밀번호로 들어갈 수 있어요.</p>
+  <input placeholder="아이디" value="admin">
+  <input type="password" placeholder="비밀번호" value="1234">
+  <button class="btn btn-g" onclick="enter()">로그인</button>
+</div>
+
+<main id="app" class="container" style="display:none;padding-bottom:80px">
+  <div class="demo-note">시연 모드: 여기서 저장한 내용은 이 브라우저에만 보관되고, 같은 브라우저로 홈페이지 식단표·프로그램 일정을 열면 바로 반영됩니다. 실제 납품 시에는 서버(워드프레스 등)에 저장되어 모든 방문자에게 보입니다.</div>
+  <div class="tabs"><button data-tab="meal" class="on">🍚 식단표</button><button data-tab="program">🗓️ 프로그램 일정</button></div>
+  <div class="adm-grid">
+    <div class="card" style="padding:20px">
+      <div id="cal-nav" class="cal-head"></div>
+      <div id="cal"></div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+  let data = Store.load();
+  const now = new Date();
+  const st = { y: now.getFullYear(), m: now.getMonth(), tab: "meal", sel: Cal.key(now) };
+  const order = ["breakfast", "lunch", "dinner", "snack"];
+  const T = PROGRAM_TYPES;
+  const $ = id => document.getElementById(id);
+
+  function enter() { $("login").style.display = "none"; $("app").style.display = "block"; draw(); }
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+  function save(msg) { Store.save(data); draw(); toast(msg || "저장했습니다"); }
+
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+    st.tab = b.dataset.tab; draw();
+  });
+
+  function cell(k) {
+    if (st.tab === "meal") {
+      const m = data.meals[k];
+      return m && m.lunch && m.lunch.length ? `<span class="cal-meal"><em>점심</em>${m.lunch.slice(0, 2).join(", ")}</span>` : `<span class="cal-empty-note">+ 입력</span>`;
+    }
+    const list = data.programs[k] || [];
+    return list.length ? list.map(p => `<span class="cal-ev" style="border-color:${(T[p.type] || T.leisure).color}">${p.title}</span>`).join("") : `<span class="cal-empty-note">+ 입력</span>`;
+  }
+
+  function draw() {
+    Cal.nav($("cal-nav"), st, draw);
+    Cal.month($("cal"), st.y, st.m, cell, k => { st.sel = k; draw(); });
+    const selEl = document.querySelector(`.cal-cell[data-key="${st.sel}"]`);
+    if (selEl) selEl.classList.add("sel");
+    st.tab === "meal" ? mealPanel() : progPanel();
+  }
+
+  function mealPanel() {
+    const m = data.meals[st.sel] || {};
+    $("panel").innerHTML = `<h3>${Cal.label(st.sel)} 식단</h3><p class="hint">한 줄에 메뉴 하나씩 적어 주세요.</p>` +
+      order.map(t => `<label>${MEAL_LABEL[t]}</label><textarea id="t-${t}">${(m[t] || []).join("\n")}</textarea>`).join("") +
+      `<div class="acts">
+        <button class="btn btn-g" id="s-save">저장</button>
+        <button class="btn btn-line" id="s-prev">전날 식단 불러오기</button>
+        <button class="btn btn-line" id="s-week">지난주 같은 요일 복사</button>
+        <button class="btn btn-line" id="s-del">이 날 비우기</button>
+      </div>`;
+    const read = () => { const o = {}; order.forEach(t => o[t] = $("t-" + t).value.split("\n").map(s => s.trim()).filter(Boolean)); return o; };
+    const fill = src => { if (!src) return toast("가져올 식단이 없습니다"); order.forEach(t => $("t-" + t).value = (src[t] || []).join("\n")); toast("불러왔습니다. 저장을 눌러 주세요"); };
+    const shift = n => { const [y, mo, d] = st.sel.split("-").map(Number); return Cal.key(new Date(y, mo - 1, d + n)); };
+    $("s-save").onclick = () => { data.meals[st.sel] = read(); save(); };
+    $("s-prev").onclick = () => fill(data.meals[shift(-1)]);
+    $("s-week").onclick = () => fill(data.meals[shift(-7)]);
+    $("s-del").onclick = () => { delete data.meals[st.sel]; save("비웠습니다"); };
+  }
+
+  function progPanel() {
+    const list = (data.programs[st.sel] || []).map(p => ({ ...p }));
+    const row = (p, i) => `<div class="row-ev" data-i="${i}">
+        <input type="time" value="${p.time || "10:00"}" class="e-time">
+        <input value="${p.title || ""}" placeholder="프로그램명" class="e-title">
+        <select class="e-type">${Object.entries(T).map(([k, v]) => `<option value="${k}" ${p.type === k ? "selected" : ""}>${v.label}</option>`).join("")}</select>
+        <button type="button" class="e-del" title="삭제">×</button></div>`;
+    const render = () => {
+      $("panel").innerHTML = `<h3>${Cal.label(st.sel)} 프로그램</h3><p class="hint">시간·이름·분류를 넣고 저장하세요.</p>
+        <div id="rows">${list.map(row).join("") || '<p class="hint">등록된 프로그램이 없습니다.</p>'}</div>
+        <button class="btn btn-line" id="p-add" style="padding:8px 14px;font-size:14px;margin-top:6px">+ 프로그램 추가</button>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="p-rep" style="width:auto"> 이번 달 같은 요일에 모두 적용 (매주 반복)</label>
+        <div class="acts"><button class="btn btn-g" id="p-save">저장</button></div>`;
+      const sync = () => document.querySelectorAll(".row-ev").forEach(r => {
+        const i = +r.dataset.i;
+        list[i] = { time: r.querySelector(".e-time").value, title: r.querySelector(".e-title").value.trim(), type: r.querySelector(".e-type").value };
+      });
+      $("p-add").onclick = () => { sync(); list.push({ time: "14:00", title: "", type: "leisure" }); render(); };
+      document.querySelectorAll(".e-del").forEach(b => b.onclick = () => { sync(); list.splice(+b.parentNode.dataset.i, 1); render(); });
+      $("p-save").onclick = () => {
+        sync();
+        const clean = list.filter(p => p.title).sort((a, b) => a.time.localeCompare(b.time));
+        const keys = [st.sel];
+        if ($("p-rep").checked) {
+          const [y, mo, d] = st.sel.split("-").map(Number);
+          const dow = new Date(y, mo - 1, d).getDay();
+          const last = new Date(y, mo, 0).getDate();
+          for (let dd = 1; dd <= last; dd++) if (new Date(y, mo - 1, dd).getDay() === dow) keys.push(Cal.key(new Date(y, mo - 1, dd)));
+        }
+        [...new Set(keys)].forEach(k => data.programs[k] = clean.map(p => ({ ...p })));
+        save(keys.length > 1 ? `같은 요일 ${new Set(keys).size}일에 저장했습니다` : "저장했습니다");
+      };
+    };
+    render();
+  }
+</script>
+<script>
+  // 시연 초기화: 주소 끝에 ?reset 을 붙이면 기본 데이터로 돌아갑니다.
+  if (location.search.includes("reset")) { Store.reset(); location.replace("admin.html"); }
+</script>
+</body>
+</html>

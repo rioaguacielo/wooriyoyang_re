@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>우리요양원 | 리뉴얼 시안</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+<header id="site-header"></header>
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">노인장기요양기관 · 장기요양 등급 어르신 입소 상담</span>
+    <h1>부모님의 하루를,<br>우리 가족처럼 돌봅니다</h1>
+    <p>전문 요양보호사와 간호 인력이 건강·식사·여가까지 하루를 세심하게 챙깁니다. 식단표와 프로그램 일정은 매달 홈페이지에서 바로 확인하실 수 있어요.</p>
+    <div class="btns">
+      <a class="btn btn-w" href="#contact">입소 상담 신청</a>
+      <a class="btn btn-o" href="program.html">이달의 프로그램 보기</a>
+    </div>
+  </div>
+</section>
+
+<div class="quick container">
+  <div class="quick-grid">
+    <a href="meal.html"><div class="ic">🍚</div><b>이달의 식단표</b><span>아침·점심·저녁·간식</span></a>
+    <a href="program.html"><div class="ic">🗓️</div><b>프로그램 일정</b><span>월간 달력으로 한눈에</span></a>
+    <a href="#guide"><div class="ic">📋</div><b>입소 안내</b><span>절차·비용·준비서류</span></a>
+    <a href="#contact"><div class="ic">📞</div><b>상담 · 면회 예약</b><span id="q-tel"></span></a>
+  </div>
+</div>
+
+<section class="sec" id="about">
+  <div class="container about-grid">
+    <div class="about-img"><span>시설 대표 사진 자리</span></div>
+    <div class="about-txt">
+      <div class="sec-hd" style="margin-bottom:20px"><span class="kicker">ABOUT</span></div>
+      <h3>집처럼 편안하게,<br>병원처럼 꼼꼼하게</h3>
+      <p>우리요양원은 어르신 한 분 한 분의 생활 습관과 건강 상태를 살펴 맞춤 돌봄을 제공합니다. 가족이 안심할 수 있도록 매일의 식사와 활동을 투명하게 공개합니다.</p>
+      <p>(기관 인사말·연혁은 기존 홈페이지 자료를 받아 교체합니다.)</p>
+      <div class="values">
+        <div><b>존중</b><span>어르신의 일상과 선택</span></div>
+        <div><b>안전</b><span>24시간 돌봄 체계</span></div>
+        <div><b>소통</b><span>가족과 투명한 공유</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg" id="service">
+  <div class="container">
+    <div class="sec-hd"><span class="kicker">SERVICE</span><h2>하루를 채우는 돌봄 서비스</h2></div>
+    <div class="svc-grid">
+      <div class="svc"><div class="ic">🩺</div><h3>건강·간호 관리</h3><p>간호 인력의 일일 건강 체크, 투약 관리, 촉탁의 정기 진료로 건강 변화를 놓치지 않습니다.</p></div>
+      <div class="svc"><div class="ic">🤝</div><h3>일상생활 지원</h3><p>식사·목욕·이동·배설 등 일상생활 전반을 요양보호사가 존중하는 마음으로 돕습니다.</p></div>
+      <div class="svc"><div class="ic">🍲</div><h3>영양 식단</h3><p>영양사가 계획한 균형 잡힌 식단과 어르신 상태에 맞춘 죽·다진 식사를 제공합니다.</p></div>
+      <div class="svc"><div class="ic">🧩</div><h3>인지·재활 프로그램</h3><p>회상요법, 미술·원예, 작업치료 등 인지 기능 유지를 위한 프로그램을 운영합니다.</p></div>
+      <div class="svc"><div class="ic">🎶</div><h3>여가·정서 활동</h3><p>노래교실, 웃음치료, 영화감상, 생신잔치로 즐거운 하루를 만듭니다.</p></div>
+      <div class="svc"><div class="ic">👨‍👩‍👧</div><h3>가족 소통</h3><p>면회 예약, 생활 사진·소식 공유로 멀리 있는 가족도 안심할 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container">
+    <div class="sec-hd row">
+      <div><span class="kicker">TODAY</span><h2>오늘의 식단과 이번 주 프로그램</h2><p>관리자가 입력한 내용이 이곳과 달력에 자동으로 반영됩니다.</p></div>
+    </div>
+    <div class="today-grid">
+      <div class="card">
+        <div class="card-hd"><h3 id="today-title">오늘의 식단</h3><a href="meal.html">전체 식단표 →</a></div>
+        <div class="meal-row" id="today-meal"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>다가오는 프로그램</h3><a href="program.html">달력으로 보기 →</a></div>
+        <ul class="prog-list" id="upcoming"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg" id="guide">
+  <div class="container">
+    <div class="sec-hd"><span class="kicker">GUIDE</span><h2>입소 안내</h2><p>처음이시라도 걱정하지 마세요. 상담부터 입소까지 함께 준비해 드립니다.</p></div>
+    <div class="steps">
+      <div class="step"><h3>장기요양 등급 신청</h3><p>국민건강보험공단에 장기요양 인정 신청 후 등급을 받습니다.</p></div>
+      <div class="step"><h3>입소 상담</h3><p>전화 또는 방문 상담으로 어르신 상태와 생활을 함께 살펴봅니다.</p></div>
+      <div class="step"><h3>계약 · 서류 준비</h3><p>장기요양인정서, 건강진단서 등 필요 서류를 안내해 드립니다.</p></div>
+      <div class="step"><h3>입소 · 적응</h3><p>첫 주는 적응 기간으로 가족과 수시로 상황을 공유합니다.</p></div>
+    </div>
+    <div class="grade">💡 비용은 장기요양 등급과 감경 여부에 따라 달라집니다. 정확한 금액은 상담 시 안내해 드립니다.</div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="container">
+    <div class="sec-hd"><span class="kicker">CONTACT</span><h2>상담 · 오시는 길</h2></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>입소·면회 상담</h3>
+        <a class="big" id="c-tel"></a>
+        <dl>
+          <dt>주소</dt><dd id="c-addr"></dd>
+          <dt>운영</dt><dd id="c-hours"></dd>
+          <dt>정원</dt><dd id="c-cap"></dd>
+        </dl>
+      </div>
+      <div class="map">지도 자리<br><small>(실제 사이트에서는 카카오맵/네이버지도를 넣습니다)</small></div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+  const S = SITE, data = Store.load();
+  document.getElementById("q-tel").textContent = S.tel;
+  const ct = document.getElementById("c-tel"); ct.textContent = S.tel; ct.href = "tel:" + S.tel;
+  document.getElementById("c-addr").textContent = S.address;
+  document.getElementById("c-hours").textContent = S.hours;
+  document.getElementById("c-cap").textContent = S.capacity;
+
+  const tk = Cal.key(new Date());
+  document.getElementById("today-title").textContent = "오늘의 식단 · " + Cal.label(tk);
+  const meal = data.meals[tk] || {};
+  document.getElementById("today-meal").innerHTML = ["breakfast", "lunch", "dinner", "snack"].map(t =>
+    `<div class="meal-box ${t}"><b>${MEAL_LABEL[t]}</b><ul>${(meal[t] || ["미입력"]).map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+  const items = [];
+  for (let i = 0; i < 7 && items.length < 6; i++) {
+    const d = new Date(); d.setDate(d.getDate() + i);
+    const k = Cal.key(d);
+    (data.programs[k] || []).forEach(p => items.push({ k, ...p }));
+  }
+  document.getElementById("upcoming").innerHTML = items.slice(0, 6).map(p => {
+    const t = PROGRAM_TYPES[p.type] || PROGRAM_TYPES.leisure;
+    return `<li><span class="date">${Cal.label(p.k)}</span><time>${p.time}</time><span>${p.title}</span><span class="tag" style="background:${t.color};margin-left:auto">${t.label}</span></li>`;
+  }).join("") || "<li>예정된 프로그램이 없습니다.</li>";
+</script>
+</body>
+</html>
