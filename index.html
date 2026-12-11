@@ -23,7 +23,7 @@
   </div>
 </section>
 
-<div class="today container">
+<div class="today-band container">
   <article class="today-card" aria-labelledby="day-title">
     <div class="today-hd">
       <h2 id="day-title">오늘의 하루</h2>
@@ -133,7 +133,7 @@
 
   /* 오늘의 하루: 식사와 프로그램을 시간순으로 */
   const now = new Date(), tk = Cal.key(now);
-  document.getElementById("day-date").textContent = Cal.label(tk) + " · 식사와 프로그램";
+  document.getElementById("day-date").textContent = Cal.label(tk);
   const meal = data.meals[tk] || {};
   const MEAL_TIME = { breakfast: "08:00", lunch: "12:00", snack: "15:30", dinner: "17:30" };
   const rows = Object.entries(MEAL_TIME).filter(([t]) => meal[t] && meal[t].length).map(([t, time]) => ({

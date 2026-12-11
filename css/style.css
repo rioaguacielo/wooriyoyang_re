@@ -71,7 +71,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .hero .lead { font-size: 20px; margin: 26px 0 38px; max-width: 26em; color: rgba(255,255,255,.92); }
 
 /* 오늘의 하루: 히어로 아래 겹침 띠 */
-.today { position: relative; z-index: 2; margin-top: -88px; }
+.today-band { position: relative; z-index: 2; margin-top: -88px; }
 .today-card { background: #fff; border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(31,61,51,.4); padding: 30px 36px; display: grid; grid-template-columns: 190px 1fr; gap: 30px; align-items: center; }
 .today-hd h2 { font-family: var(--serif); font-size: 28px; color: var(--forest); line-height: 1.3; }
 .today-hd p { font-size: 15px; color: var(--sub); margin-top: 4px; }
@@ -262,7 +262,7 @@ footer#site-footer { background: #172e26; color: #9fb5aa; padding: 46px 0; font-
   .hero::after { background: linear-gradient(0deg, rgba(20,40,33,.88) 0%, rgba(20,40,33,.55) 45%, rgba(20,40,33,.05) 80%); }
   .hero .container { padding: 0 0 120px; }
   .hero .lead { font-size: 17.5px; }
-  .today { margin-top: -70px; }
+  .today-band { margin-top: -70px; }
   .today-card { padding: 24px 20px; }
   .tl { grid-auto-flow: row; grid-auto-columns: auto; }
   .tl li { border-top: 0; border-left: 2px solid var(--sage); padding: 0 0 18px 22px; }
