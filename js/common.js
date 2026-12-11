@@ -14,7 +14,7 @@
   const header = document.getElementById("site-header");
   if (header) {
     header.innerHTML = `
-      <div class="mock-bar">리뉴얼 시안입니다. 공식 홈페이지가 아닙니다.</div>
+      <div class="mock-bar">리뉴얼 시안입니다. 사진은 AI로 만든 예시이며 공식 홈페이지가 아닙니다.</div>
       <div class="hd container">
         <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span><b>${S.name}</b><small>노인장기요양기관</small></span></a>
         <nav class="gnb" id="gnb">${nav.map(([k, t, h]) => `<a href="${h}" class="${k === page ? "on" : ""}">${t}</a>`).join("")}</nav>

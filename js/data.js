@@ -11,6 +11,21 @@ window.SITE = {
   rep: "대표 000"
 };
 
+
+/* 시안용 사진: Rita(나노바나나 프로)로 만든 AI 예시 이미지. 실제 기관 사진으로 바꿀 때 이 주소만 교체하세요. */
+window.IMG = (function () {
+  const B = "https://static.gamsgocdn.com/crontab_prod/1764555/1/1032/1118/";
+  const w = (path, width) => B + path + "?x-oss-process=image/resize,w_" + width + "/quality,q_82/format,webp";
+  return {
+    hero: w("9vjvfy3jg7xcgenf-0/4MQHvqgYkUG3Zp2t.png", 1920),
+    activity: w("5ap96bcx85pxu6dz-0/dWrqKBdTVQavtDex.png", 1200),
+    meal: w("9btxeqdckmgoewgm-0/oY4fsy0BrJGVK1tg.png", 1200),
+    nurse: w("f1vjzjmcack3ru4q-0/uz8D1NVafQB5Nd6T.png", 1200),
+    family: w("2k5mcnzedppktfvc-0/QxwbKH758nhM9jrD.png", 1600),
+    lounge: w("yc0xbnywuhx4mqw9-0/foo9cQYEaX3KC4Sk.png", 1000)
+  };
+})();
+
 /* 데모용 기본 데이터: 관리자 화면에서 입력한 내용(localStorage)이 있으면 그것이 우선합니다. */
 (function () {
   const pick = (arr, i) => arr[i % arr.length];

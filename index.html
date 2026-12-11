@@ -12,28 +12,34 @@
 
 <main>
 <section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <h1>어머니의 오늘이<br>궁금하실 때</h1>
-      <p class="lead">무엇을 드셨는지, 오후엔 무얼 하시는지. 우리요양원은 어르신의 하루를 매일 이곳에 적어 둡니다. 멀리 계셔도 같은 하루를 보실 수 있게요.</p>
-      <div class="btns">
-        <a class="btn btn-y" id="hero-tel">입소 상담 전화하기</a>
-        <a class="btn btn-p" href="meal.html">이달의 식단표 보기</a>
-      </div>
-      <p class="hero-note">장기요양 등급을 받으신 어르신의 입소 상담을 받습니다. 면회는 <b>예약제</b>로 운영합니다.</p>
+  <img class="hero-img" id="img-hero" alt="햇살 드는 방에서 요양보호사가 어르신의 손을 잡고 이야기 나누는 모습">
+  <div class="container">
+    <h1>부모님의 하루를,<br>가족처럼</h1>
+    <p class="lead">무엇을 드셨는지, 오후엔 무얼 하시는지. 어르신의 하루를 매일 적어 두고 가족과 나눕니다.</p>
+    <div class="btns">
+      <a class="btn btn-gold" id="hero-tel">입소 상담 전화하기</a>
+      <a class="btn btn-ghost" href="#guide">입소 절차 보기</a>
     </div>
-
-    <article class="day" aria-labelledby="day-title">
-      <div class="day-hd"><h2 id="day-title">오늘의 하루</h2><span id="day-date"></span></div>
-      <ol class="tl" id="timeline"></ol>
-      <div class="day-ft"><a href="meal.html">한 달 식단 보기</a><a href="program.html">프로그램 달력 보기</a></div>
-    </article>
   </div>
 </section>
 
+<div class="today container">
+  <article class="today-card" aria-labelledby="day-title">
+    <div class="today-hd">
+      <h2 id="day-title">오늘의 하루</h2>
+      <p id="day-date"></p>
+      <a href="meal.html">한 달 식단표 보기</a>
+    </div>
+    <ol class="tl" id="timeline"></ol>
+  </article>
+</div>
+
 <section class="sec" id="about">
   <div class="container greet">
-    <div class="greet-img"><span>시설 대표 사진 자리</span></div>
+    <figure class="greet-img">
+      <img id="img-lounge" alt="햇살 드는 공용 거실과 식탁">
+      <figcaption>햇살 드는 거실에서 하루를 시작합니다</figcaption>
+    </figure>
     <div>
       <blockquote>집처럼 편안하게,<br>병원처럼 꼼꼼하게 모십니다.</blockquote>
       <div class="body">
@@ -45,34 +51,29 @@
   </div>
 </section>
 
-<section class="sec tint" id="service">
+<section class="sec white" id="service">
   <div class="container">
-    <div class="sec-hd"><h2>몸과 마음, 그리고 가족까지 돌봅니다</h2></div>
-    <div class="care">
-      <div class="care-row">
-        <h3>몸<small>건강 · 식사 · 일상</small></h3>
-        <div class="care-items">
-          <div><b>건강·간호 관리</b><p>간호 인력이 매일 혈압과 컨디션을 살피고 투약을 챙깁니다. 촉탁의가 정기적으로 진료합니다.</p></div>
-          <div><b>영양 식단</b><p>영양사가 짠 식단을 드리고, 치아와 삼킴 상태에 따라 죽이나 다진 식사로 바꿔 드립니다.</p></div>
-          <div><b>일상생활 지원</b><p>식사, 목욕, 이동, 배설을 요양보호사가 어르신 속도에 맞춰 돕습니다.</p></div>
-          <div><b>24시간 돌봄</b><p>밤에도 근무자가 정해진 시간마다 방을 돌며 살핍니다.</p></div>
-        </div>
-      </div>
-      <div class="care-row">
-        <h3>마음<small>인지 · 재활 · 여가</small></h3>
-        <div class="care-items">
-          <div><b>인지·재활 프로그램</b><p>회상요법, 작업치료, 미술과 원예 활동으로 기억력과 손 기능을 지킵니다.</p></div>
-          <div><b>여가·정서 활동</b><p>노래교실, 웃음치료, 영화감상, 매달 생신잔치를 엽니다.</p></div>
-        </div>
-      </div>
-      <div class="care-row">
-        <h3>가족<small>소통 · 면회</small></h3>
-        <div class="care-items">
-          <div><b>매일 공개하는 하루</b><p>식단과 프로그램을 홈페이지에 올려 두어 언제든 확인하실 수 있습니다.</p></div>
-          <div><b>면회와 소식</b><p>면회는 예약제로 운영하고, 생활 사진과 소식을 정기적으로 보내 드립니다.</p></div>
-        </div>
-      </div>
+    <div class="sec-hd"><h2>하루를 채우는 세 가지 돌봄</h2><p>건강을 살피고, 잘 드시게 하고, 즐겁게 지내시도록 돕습니다.</p></div>
+    <div class="svc3">
+      <article><img id="img-nurse2" alt="간호사가 어르신 건강을 살피는 모습">
+        <div class="tx"><h3>건강·간호</h3><p>간호 인력이 매일 컨디션을 살피고 투약을 챙깁니다.</p>
+        <ul><li>매일 혈압·체온 확인</li><li>촉탁의 정기 진료</li><li>24시간 야간 순회</li></ul></div></article>
+      <article><img id="img-meal" alt="잡곡밥과 생선조림, 나물로 차린 점심 한 상">
+        <div class="tx"><h3>영양 식단</h3><p>영양사가 짠 식단을 어르신 상태에 맞춰 드립니다.</p>
+        <ul><li>하루 세 끼와 간식</li><li>죽·다진 식사 맞춤 제공</li><li>매달 식단표 공개</li></ul></div></article>
+      <article><img id="img-activity" alt="어르신들이 꽃꽂이와 그림 그리기 수업을 하는 모습">
+        <div class="tx"><h3>인지·여가</h3><p>기억력과 손 기능을 지키고, 웃음이 있는 하루를 만듭니다.</p>
+        <ul><li>회상요법·작업치료</li><li>원예·미술·노래교실</li><li>매달 생신잔치</li></ul></div></article>
     </div>
+  </div>
+</section>
+
+<section class="family">
+  <img id="img-family" alt="정원 벤치에서 가족과 앨범을 보며 웃는 어르신">
+  <div class="container">
+    <div><h2>멀리 계셔도<br>같은 하루를 보실 수 있게</h2>
+    <p>식단과 프로그램을 홈페이지에 매일 올리고, 면회는 예약제로 편하게 잡으실 수 있습니다.</p></div>
+    <a class="btn btn-gold" href="program.html">이달의 프로그램 보기</a>
   </div>
 </section>
 
@@ -87,7 +88,7 @@
   </div>
 </section>
 
-<section class="sec tint" id="guide">
+<section class="sec white" id="guide">
   <div class="container">
     <div class="sec-hd"><h2>입소는 이렇게 진행됩니다</h2><p>처음이셔도 괜찮습니다. 등급 신청부터 함께 안내해 드립니다.</p></div>
     <ol class="flow">
@@ -123,6 +124,7 @@
 <script src="js/common.js"></script>
 <script>
   const S = SITE, data = Store.load();
+  [["img-hero","hero"],["img-lounge","lounge"],["img-nurse2","nurse"],["img-meal","meal"],["img-activity","activity"],["img-family","family"]].forEach(([id,k]) => { const el = document.getElementById(id); el.src = IMG[k]; if (id !== "img-hero") el.loading = "lazy"; });
   ["hero-tel", "c-tel"].forEach(id => { const a = document.getElementById(id); a.href = "tel:" + S.tel; });
   document.getElementById("c-tel").textContent = S.tel;
   document.getElementById("c-addr").textContent = S.address;
@@ -131,7 +133,7 @@
 
   /* 오늘의 하루: 식사와 프로그램을 시간순으로 */
   const now = new Date(), tk = Cal.key(now);
-  document.getElementById("day-date").textContent = Cal.label(tk);
+  document.getElementById("day-date").textContent = Cal.label(tk) + " · 식사와 프로그램";
   const meal = data.meals[tk] || {};
   const MEAL_TIME = { breakfast: "08:00", lunch: "12:00", snack: "15:30", dinner: "17:30" };
   const rows = Object.entries(MEAL_TIME).filter(([t]) => meal[t] && meal[t].length).map(([t, time]) => ({
