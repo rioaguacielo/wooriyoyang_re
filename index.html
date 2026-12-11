@@ -12,7 +12,7 @@
 
 <main>
 <section class="hero">
-  <img class="hero-img" id="img-hero" alt="햇살 드는 방에서 요양보호사가 어르신의 손을 잡고 이야기 나누는 모습">
+  <img class="hero-img" id="img-hero" alt="햇살 드는 복도에서 요양보호사와 함께 보행기로 걷는 어르신">
   <div class="container">
     <h1>부모님의 하루를,<br>가족처럼</h1>
     <p class="lead">무엇을 드셨는지, 오후엔 무얼 하시는지. 어르신의 하루를 매일 적어 두고 가족과 나눕니다.</p>
@@ -37,8 +37,8 @@
 <section class="sec" id="about">
   <div class="container greet">
     <figure class="greet-img">
-      <img id="img-lounge" alt="햇살 드는 공용 거실과 식탁">
-      <figcaption>햇살 드는 거실에서 하루를 시작합니다</figcaption>
+      <img id="img-chat" alt="창가에서 요양보호사와 손을 잡고 이야기 나누는 어르신">
+      <figcaption>오후엔 창가에서 두런두런 이야기를 나눕니다</figcaption>
     </figure>
     <div>
       <blockquote>집처럼 편안하게,<br>병원처럼 꼼꼼하게 모십니다.</blockquote>
@@ -58,10 +58,10 @@
       <article><img id="img-nurse2" alt="간호사가 어르신 건강을 살피는 모습">
         <div class="tx"><h3>건강·간호</h3><p>간호 인력이 매일 컨디션을 살피고 투약을 챙깁니다.</p>
         <ul><li>매일 혈압·체온 확인</li><li>촉탁의 정기 진료</li><li>24시간 야간 순회</li></ul></div></article>
-      <article><img id="img-meal" alt="잡곡밥과 생선조림, 나물로 차린 점심 한 상">
+      <article><img id="img-meal" alt="잡곡밥과 된장국, 고등어조림, 나물을 담은 점심 식판">
         <div class="tx"><h3>영양 식단</h3><p>영양사가 짠 식단을 어르신 상태에 맞춰 드립니다.</p>
         <ul><li>하루 세 끼와 간식</li><li>죽·다진 식사 맞춤 제공</li><li>매달 식단표 공개</li></ul></div></article>
-      <article><img id="img-activity" alt="어르신들이 꽃꽂이와 그림 그리기 수업을 하는 모습">
+      <article><img id="img-activity" alt="어르신들이 색칠과 종이꽃 만들기 수업을 하는 모습">
         <div class="tx"><h3>인지·여가</h3><p>기억력과 손 기능을 지키고, 웃음이 있는 하루를 만듭니다.</p>
         <ul><li>회상요법·작업치료</li><li>원예·미술·노래교실</li><li>매달 생신잔치</li></ul></div></article>
     </div>
@@ -69,7 +69,7 @@
 </section>
 
 <section class="family">
-  <img id="img-family" alt="정원 벤치에서 가족과 앨범을 보며 웃는 어르신">
+  <img id="img-family" alt="면회 온 딸과 손녀와 함께 귤을 나누며 웃는 어르신">
   <div class="container">
     <div><h2>멀리 계셔도<br>같은 하루를 보실 수 있게</h2>
     <p>식단과 프로그램을 홈페이지에 매일 올리고, 면회는 예약제로 편하게 잡으실 수 있습니다.</p></div>
@@ -124,7 +124,7 @@
 <script src="js/common.js"></script>
 <script>
   const S = SITE, data = Store.load();
-  [["img-hero","hero"],["img-lounge","lounge"],["img-nurse2","nurse"],["img-meal","meal"],["img-activity","activity"],["img-family","family"]].forEach(([id,k]) => { const el = document.getElementById(id); el.src = IMG[k]; if (id !== "img-hero") el.loading = "lazy"; });
+  [["img-hero","hero"],["img-chat","chat"],["img-nurse2","nurse"],["img-meal","meal"],["img-activity","activity"],["img-family","family"]].forEach(([id,k]) => { const el = document.getElementById(id); el.src = IMG[k]; if (id !== "img-hero") el.loading = "lazy"; });
   ["hero-tel", "c-tel"].forEach(id => { const a = document.getElementById(id); a.href = "tel:" + S.tel; });
   document.getElementById("c-tel").textContent = S.tel;
   document.getElementById("c-addr").textContent = S.address;

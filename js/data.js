@@ -17,12 +17,12 @@ window.IMG = (function () {
   const B = "https://static.gamsgocdn.com/crontab_prod/1764555/1/1032/1118/";
   const w = (path, width) => B + path + "?x-oss-process=image/resize,w_" + width + "/quality,q_82/format,webp";
   return {
-    hero: w("9vjvfy3jg7xcgenf-0/4MQHvqgYkUG3Zp2t.png", 1920),
-    activity: w("5ap96bcx85pxu6dz-0/dWrqKBdTVQavtDex.png", 1200),
-    meal: w("9btxeqdckmgoewgm-0/oY4fsy0BrJGVK1tg.png", 1200),
-    nurse: w("f1vjzjmcack3ru4q-0/uz8D1NVafQB5Nd6T.png", 1200),
-    family: w("2k5mcnzedppktfvc-0/QxwbKH758nhM9jrD.png", 1600),
-    lounge: w("yc0xbnywuhx4mqw9-0/foo9cQYEaX3KC4Sk.png", 1000)
+    hero: w("yvme97vbgtnb2ysh-0/j8yGYuVW16z3pGJk.png", 1920),
+    chat: w("z1vrokcv6f1ymc3g-0/C8D8J2mQnBwf0j8x.png", 1400),
+    activity: w("ge8x15edm2og9vus-0/KhnCz5bQNqVkpTGh.png", 1200),
+    meal: w("fh0hxomcqne0oxzd-0/DRx0W33JMnYKaUB4.png", 1200),
+    nurse: w("vcgujyt82q4nwztt-0/nRnZT6JjfzYaRF1F.png", 1200),
+    family: w("mdrbfcvy4zjzbekj-0/st07Fee6kSkC41kW.png", 1920)
   };
 })();
 
