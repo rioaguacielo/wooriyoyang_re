@@ -3,22 +3,22 @@
   const S = window.SITE;
   const page = document.body.dataset.page || "home";
   const nav = [
-    ["about", "기관소개", "index.html#about"],
-    ["service", "서비스안내", "index.html#service"],
+    ["about", "인사말", "index.html#about"],
+    ["service", "돌봄 안내", "index.html#service"],
     ["meal", "식단표", "meal.html"],
-    ["program", "프로그램일정", "program.html"],
-    ["guide", "입소안내", "index.html#guide"],
-    ["contact", "오시는길", "index.html#contact"]
+    ["program", "프로그램 일정", "program.html"],
+    ["guide", "입소 안내", "index.html#guide"],
+    ["contact", "상담·오시는 길", "index.html#contact"]
   ];
 
   const header = document.getElementById("site-header");
   if (header) {
     header.innerHTML = `
-      <div class="mock-bar">리뉴얼 시안입니다 · 공식 홈페이지가 아닙니다</div>
+      <div class="mock-bar">리뉴얼 시안입니다. 공식 홈페이지가 아닙니다.</div>
       <div class="hd container">
-        <a class="logo" href="index.html"><span class="logo-mark">우</span><span><b>${S.name}</b><small>${S.nameEn}</small></span></a>
+        <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span><span><b>${S.name}</b><small>노인장기요양기관</small></span></a>
         <nav class="gnb" id="gnb">${nav.map(([k, t, h]) => `<a href="${h}" class="${k === page ? "on" : ""}">${t}</a>`).join("")}</nav>
-        <a class="hd-tel" href="tel:${S.tel}">상담 ${S.tel}</a>
+        <a class="hd-tel" href="tel:${S.tel}">${S.tel}</a>
         <button class="menu-btn" aria-label="메뉴" onclick="document.body.classList.toggle('nav-open')"><span></span><span></span><span></span></button>
       </div>`;
   }
