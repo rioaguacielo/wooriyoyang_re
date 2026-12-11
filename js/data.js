@@ -12,19 +12,15 @@ window.SITE = {
 };
 
 
-/* 시안용 사진: Rita(나노바나나 프로)로 만든 AI 예시 이미지. 실제 기관 사진으로 바꿀 때 이 주소만 교체하세요. */
-window.IMG = (function () {
-  const B = "https://static.gamsgocdn.com/crontab_prod/1764555/1/1032/1118/";
-  const w = (path, width) => B + path + "?x-oss-process=image/resize,w_" + width + "/quality,q_82/format,webp";
-  return {
-    hero: w("yvme97vbgtnb2ysh-0/j8yGYuVW16z3pGJk.png", 1920),
-    chat: w("z1vrokcv6f1ymc3g-0/C8D8J2mQnBwf0j8x.png", 1400),
-    activity: w("ge8x15edm2og9vus-0/KhnCz5bQNqVkpTGh.png", 1200),
-    meal: w("fh0hxomcqne0oxzd-0/DRx0W33JMnYKaUB4.png", 1200),
-    nurse: w("vcgujyt82q4nwztt-0/nRnZT6JjfzYaRF1F.png", 1200),
-    family: w("mdrbfcvy4zjzbekj-0/st07Fee6kSkC41kW.png", 1920)
-  };
-})();
+/* 시안용 사진: Rita(나노바나나 프로)로 만든 AI 예시 이미지(img/ 폴더). 실제 기관 사진이 오면 같은 이름으로 덮어쓰면 됩니다. */
+window.IMG = {
+  hero: "img/hero.webp",
+  chat: "img/chat.webp",
+  activity: "img/activity.webp",
+  meal: "img/meal.webp",
+  nurse: "img/nurse.webp",
+  family: "img/family.webp"
+};
 
 /* 데모용 기본 데이터: 관리자 화면에서 입력한 내용(localStorage)이 있으면 그것이 우선합니다. */
 (function () {
