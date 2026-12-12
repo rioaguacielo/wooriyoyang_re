@@ -21,6 +21,19 @@
 <div class="sub-hero"><div class="container"><small>홈 / 프로그램일정</small><h1>프로그램 일정</h1><p>매달 진행되는 건강·인지·여가 프로그램을 달력으로 확인하세요.</p></div></div>
 
 <main class="sub-body container">
+  <section class="sp-top" aria-labelledby="wk-title">
+    <figure class="sp-photo"><img src="img/activity.webp" alt="어르신들이 색칠과 종이꽃 만들기 수업을 하는 모습"><figcaption>예시 사진입니다. 실제 활동 사진으로 바꿔 넣습니다.</figcaption></figure>
+    <div class="sp-today">
+      <div class="sp-hd"><h2 id="wk-title">요일별 정기 프로그램</h2><span>매주 같은 시간에 열립니다</span></div>
+      <table class="wk-table" id="wk-table"></table>
+    </div>
+  </section>
+  <section class="ev-wrap" aria-labelledby="ev-title">
+    <h2 class="sp-cal-title" id="ev-title">이달의 행사</h2>
+    <div class="ev-cards" id="ev-cards"></div>
+  </section>
+
+  <h2 class="sp-cal-title">한 달 프로그램 일정</h2>
   <div class="cal-head">
     <div id="cal-nav" class="cal-head" style="margin:0"></div>
     <div class="cal-tools"><button class="btn btn-g" onclick="window.print()" style="padding:9px 16px;font-size:14px">인쇄하기</button></div>
@@ -51,7 +64,7 @@
   }
   function cell(k) {
     const list = (data.programs[k] || []).filter(p => !st.type || p.type === st.type);
-    return list.map(p => `<span class="cal-ev" style="border-color:${(T[p.type] || T.leisure).color}"><small>${p.time}</small>${p.title}</span>`).join("");
+    return list.map(p => `<span class="cal-ev" style="--c:${(T[p.type] || T.leisure).color}"><small>${p.time}</small>${p.title}</span>`).join("");
   }
   function open(k) {
     const list = data.programs[k] || [];
@@ -67,6 +80,39 @@
     Cal.nav(document.getElementById("cal-nav"), st, draw);
     Cal.month(document.getElementById("cal"), st.y, st.m, cell, open);
   }
+
+  /* 요일별 정기 프로그램: 이번 달 첫째 주 기준 */
+  (function () {
+    const now = new Date(), order = [1, 2, 3, 4, 5, 6, 0];
+    const byDow = {};
+    for (let d = 1; d <= 7; d++) {
+      const dt = new Date(now.getFullYear(), now.getMonth(), d);
+      byDow[dt.getDay()] = (data.programs[Cal.key(dt)] || []).filter(p => p.type !== "event");
+    }
+    const slot = (list, am) => list.filter(p => (parseInt(p.time) < 12) === am)
+      .map(p => `<span class="wk-chip" style="--c:${(T[p.type] || T.leisure).color}">${p.title}<small>${p.time}</small></span>`).join("") || `<span class="wk-none">·</span>`;
+    const tday = now.getDay();
+    document.getElementById("wk-table").innerHTML =
+      `<thead><tr><th></th>${order.map(d => `<th class="${d === 0 ? "sun" : d === 6 ? "sat" : ""} ${d === tday ? "on" : ""}">${Cal.DOW[d]}</th>`).join("")}</tr></thead>
+       <tbody><tr><th>오전</th>${order.map(d => `<td class="${d === tday ? "on" : ""}">${slot(byDow[d] || [], true)}</td>`).join("")}</tr>
+       <tr><th>오후</th>${order.map(d => `<td class="${d === tday ? "on" : ""}">${slot(byDow[d] || [], false)}</td>`).join("")}</tr></tbody>`;
+  })();
+
+  /* 이달의 행사: 행사·가족·진료처럼 매일 있지 않은 일정 */
+  (function () {
+    const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    const last = new Date(y, m + 1, 0).getDate(), groups = {};
+    for (let d = 1; d <= last; d++) {
+      const k = Cal.key(new Date(y, m, d));
+      (data.programs[k] || []).filter(p => p.type === "event" || p.type === "family" || /진료/.test(p.title))
+        .forEach(p => { (groups[p.title] = groups[p.title] || { ...p, days: [] }).days.push(d); });
+    }
+    document.getElementById("ev-cards").innerHTML = Object.values(groups).map(g => {
+      const t = T[g.type] || T.leisure;
+      const days = g.days.length > 2 ? `매주 ${Cal.DOW[new Date(y, m, g.days[0]).getDay()]}요일` : g.days.map(d => `${m + 1}월 ${d}일`).join(", ");
+      return `<article class="ev-card" style="--c:${t.color}"><span class="ev-type">${t.label}</span><h3>${g.title}</h3><p>${days} · ${g.time}</p></article>`;
+    }).join("") || `<p class="wk-none">이달 등록된 행사가 없습니다.</p>`;
+  })();
   draw();
 </script>
 </body>
